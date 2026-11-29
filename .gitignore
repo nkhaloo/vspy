@@ -4,6 +4,14 @@
 test/wav/
 test/textgrid/
 
+# Local benchmark inputs, including WAVs and VoiceSauce exports.
+evaluate/data/
+*.[Ww][Aa][Vv]
+
+# Generated benchmark tables and results.
+evaluate/**/*.parquet
+evaluate/**/result/
+
 # macOS / Python noise
 .DS_Store
 __pycache__/

@@ -21,6 +21,14 @@ from vspy.features.get_hnr import get_hnr
 from vspy.features.get_energy import get_energy
 
 TARGET_FS = 16000
+DEFAULT_FORMANT_SOURCE = "snack"
+DEFAULT_F0_SOURCE = "straight"
+F0_EXTRACTORS = {
+    "straight": "f0_straight",
+    "praat": "f0_praat",
+    "snack": "f0_snack",
+    "shr": "shrp",
+}
 
 
 
@@ -66,7 +74,7 @@ def _smooth(df, smoothwin=SMOOTH_WIN):
 
 def vspy(source, output_file, features=None, frameshift_ms=1,
          textgrid_dir=None, tier=None,
-         f0_source='straight', formant_source='praat',
+         f0_source=DEFAULT_F0_SOURCE, formant_source=DEFAULT_FORMANT_SOURCE,
          nasality_p1search=950.0, nasality_tpnum=5, nasality_scoot=0.0):
     output_path = Path(output_file).expanduser()
     if output_path.is_dir():
@@ -87,11 +95,19 @@ def vspy(source, output_file, features=None, frameshift_ms=1,
         features = list(registry.REGISTRY.keys())
     else:
         features = list(features)
-    if f"f0_{f0_source}" not in registry.REGISTRY:
+    if f0_source not in F0_EXTRACTORS:
         raise ValueError(f"Unknown F0 source: {f0_source}")
     # The selected driving F0 must be computed even with a feature subset.
-    if f"f0_{f0_source}" not in features:
-        features.append(f"f0_{f0_source}")
+    driving_f0 = F0_EXTRACTORS[f0_source]
+    if driving_f0 not in features:
+        features.append(driving_f0)
+    f0_col = "f0" if f0_source == "shr" else driving_f0
+    formant_extractors = {"formants_praat", "formants_snack"}
+    driving_formants = f"formants_{formant_source}"
+    if driving_formants not in formant_extractors:
+        raise ValueError(f"Unknown formant source: {formant_source}")
+    if formant_extractors.intersection(features) and driving_formants not in features:
+        features.append(driving_formants)
     paths = resolve_paths(source)
 
     all_frames = []
@@ -142,7 +158,6 @@ def vspy(source, output_file, features=None, frameshift_ms=1,
             else:
                 df[name] = result
 
-        f0_col = f"f0_{f0_source}"
         f1_col = f"F1_{formant_source}"
         f2_col = f"F2_{formant_source}"
         f3_col = f"F3_{formant_source}"
@@ -151,7 +166,8 @@ def vspy(source, output_file, features=None, frameshift_ms=1,
         has_formants = all(c in df.columns for c in [f1_col, f2_col, f3_col])
 
         if has_f0 and has_formants:
-            F0 = df[f0_col].to_numpy()
+            F0 = df[f0_col].to_numpy(dtype=float)
+            F0 = np.where(np.isfinite(F0) & (F0 > 0), F0, np.nan)
             F1 = df[f1_col].to_numpy()
             F2 = df[f2_col].to_numpy()
             F3 = df[f3_col].to_numpy()

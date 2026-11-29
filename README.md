@@ -94,8 +94,8 @@ df = vspy(
   name or a list such as `["word", "vowel"]`. Each selected tier gets its own
   output column, and frames labeled on any selected tier are retained.
 - `f0_source="straight"`: pitch track used by dependent measurements. Available
-  sources are `"straight"`, `"praat"`, and `"snack"`.
-- `formant_source="praat"`: formant track used by dependent measurements.
+  sources are `"straight"`, `"praat"`, `"snack"`, and `"shr"`.
+- `formant_source="snack"`: selects the formant frequencies used for A1–A3 peak searches and spectral tilt corrections. Set it to `"praat"` to use Praat for both.
   Available sources are `"praat"` and `"snack"`.
 - `nasality_p1search=950.0`: center frequency in Hz of the P1 search region.
 - `nasality_tpnum=5`: number of nasality measurement points per file or
