@@ -102,3 +102,24 @@ df = vspy(
   selected TextGrid interval.
 - `nasality_scoot=0.0`: distance in seconds that the first and last nasality
   measurement points move inward from interval boundaries.
+
+## Evaluation
+
+Across Buckeye, SARDE, and the restored VoiceSauce benchmark, Pearson's R
+ranged from 0.924 to 1.000. Against Styler's Praat script, A1–P0 and A1–P1
+each reached about 0.97 for both Pearson's R and Lin's concordance correlation
+coefficient (CCC) across all Praat rows. P0 prominence had the lowest
+correlation (R = 0.480, CCC = 0.451). The categorical P0 identifier matched
+97.9% of paired values and is reported as accuracy in the CSV.
+
+Against DiCanio's Praat script, Pearson's R ranged from 0.801 to 0.899 for
+full intervals and from 0.836 to 0.927 for the middle 80%. The reference
+versions were [Styler's v5.9 (2017)](https://github.com/stylerw/styler_praat_scripts/blob/master/nasality_automeasure/README.md)
+and [DiCanio's v4.0 (2021)](https://www.acsu.buffalo.edu/~cdicanio/scripts.html).
+
+The plot averages Pearson's R equally across the three VoiceSauce datasets
+and uses all Praat rows for nasality and full intervals for spectral moments.
+
+[Download the Pearson's R and CCC results](evaluate/results/metrics.csv)
+
+![Horizontal bars showing Pearson correlations for VoiceSauce, Styler, and DiCanio measurements](evaluate/figures/pearson_r.png)

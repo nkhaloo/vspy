@@ -1,0 +1,40 @@
+{
+  "reference_files_sha256": {
+    "evaluate/data/buckeye/output.txt": "5b4243a5a886fcae7ecf4ed4feeae071d4987f341568126ff7158aa1b94e4179",
+    "evaluate/data/sarde/output.txt": "77691803bfdf9767f81c8502d68e2e4e582e2a907774a5a1e7341a25623aeb3f",
+    "test/output_vs.csv": "db5167fbed4a301d8e1a312375d154732a207d6e5f3ce8da3e82358f58e894b5"
+  },
+  "extraction": "All measured amplitudes and tilts recomputed from source WAV with the existing algorithms. Production 16 kHz PCM-16 path, precomputed VSPY STRAIGHT and Snack formant tracks, Hawks\u2013Miller bandwidth formulas, one 20-frame smoothing pass. Accelerated peak search and batched FFT where used; compared against production SciPy across representative aligned recordings in Buckeye and SARDE.",
+  "maximum_observed_accelerated_vs_direct_db": 3.831e-07,
+  "frame_matching": "Per recording plus timestamp, annotation start/end, label and occurrence for Buckeye/SARDE. File stem and timestamp for restored. Excludes [SIL]; per-measure finite pairs and MAD modified z-score threshold 3.5.",
+  "H2KH5Ku_smoothing_diagnostic": {
+    "buckeye": {
+      "H2KH5Ku": {
+        "pearson_r": 0.944,
+        "ccc": 0.9437,
+        "n_valid": 2976180,
+        "n_total": 3042591
+      },
+      "second_pass": {
+        "pearson_r": 0.9894,
+        "ccc": 0.9894,
+        "n_valid": 2984049,
+        "n_total": 3042591
+      }
+    },
+    "sarde": {
+      "H2KH5Ku": {
+        "pearson_r": 0.9329,
+        "ccc": 0.9324,
+        "n_valid": 414998,
+        "n_total": 436384
+      },
+      "second_pass": {
+        "pearson_r": 0.9887,
+        "ccc": 0.9885,
+        "n_valid": 417298,
+        "n_total": 436384
+      }
+    }
+  }
+}

@@ -6,11 +6,12 @@ test/textgrid/
 
 # Local benchmark inputs, including WAVs and VoiceSauce exports.
 evaluate/data/
+evaluate/VoiceSauce_measures/data/
 *.[Ww][Aa][Vv]
 
-# Generated benchmark tables and results.
+# Large benchmark tables.
 evaluate/**/*.parquet
-evaluate/**/result/
+!evaluate/nasality/result/measurements.parquet
 
 # macOS / Python noise
 .DS_Store
