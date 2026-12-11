@@ -156,8 +156,11 @@ We compared aligned non-silence frames from 90 excerpts drawn from a subset
 of the [Buckeye Corpus of Conversational Speech](https://buckeyecorpus.osu.edu/),
 10 recordings from a UC San Diego internal Arabic dataset (SARDE), and 154
 recordings in the [restored VoiceSauce benchmark](test/straight_results/report.md).
-Across these three datasets, Pearson's R ranged from 0.924 to 1.000 for the
-evaluated VoiceSauce measurements.
+We extracted acoustic measurements at 1 ms hops and compared **3,548,273
+aligned frames**, representing **3,548,273 ms** of analyzed audio (about
+59 minutes). This includes 3,042,591 ms from Buckeye, 436,384 ms from SARDE,
+and 69,298 ms from the restored benchmark. Across these three datasets,
+Pearson's R ranged from 0.924 to 1.000 for the evaluated VoiceSauce measurements.
 
 ### Praat script comparisons
 
