@@ -1,8 +1,0 @@
-numpy
-scipy
-soundfile
-praat-parselmouth
-librosa
-pandas
-pydub
-pyarrow

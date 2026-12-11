@@ -152,9 +152,9 @@ df = vspy(
 
 ### VoiceSauce comparison
 
-We compared aligned non-silence frames from 90 excerpts drawn from a subset
+We compared textgird-aligned non-silence frames from 90 excerpts drawn from a subset
 of the [Buckeye Corpus of Conversational Speech](https://buckeyecorpus.osu.edu/),
-10 recordings from a UC San Diego internal Arabic dataset (SARDE), and 154
+10 recordings from a UC San Diego internal Arabic dataset (Lang), and 154
 recordings in the [restored VoiceSauce benchmark](test/straight_results/report.md).
 We extracted acoustic measurements at 1 ms hops and compared **3,548,273
 aligned frames**, representing **3,548,273 ms** of analyzed audio (about
@@ -180,11 +180,9 @@ We excluded blank labels, silence, and intervals marked bad.
   full-interval summaries and from 0.836 to 0.927 for its middle-80%
   summaries. [DiCanio's script](https://www.acsu.buffalo.edu/~cdicanio/scripts.html)
 
-The CSV preserves dataset and subset results. Numeric correlations use finite
-pairs after median-absolute-deviation outlier filtering. The plot averages
+The CSV preserves dataset and subset results. The plot averages
 Pearson's R equally across the three VoiceSauce datasets and uses all Praat
 rows for nasality and full intervals for spectral moments.
 
-[Download the Pearson's R and CCC results](evaluate/results/metrics.csv)
 
 ![Horizontal bars showing Pearson correlations for VoiceSauce, Styler, and DiCanio measurements](evaluate/figures/pearson_r.png)

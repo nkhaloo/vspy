@@ -18,6 +18,9 @@ from parselmouth.praat import call, run_file
 import soundfile as sf
 
 from vspy import registry
+from vspy.features.get_spectral_moments import (
+    get_interval_spectral_moments, get_spectral_moments, load_spectral_sound,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 MOMENTS = dict(cog='spectral_cog', sdev='spectral_sdev',
@@ -25,7 +28,7 @@ MOMENTS = dict(cog='spectral_cog', sdev='spectral_sdev',
 EXCLUDED = {'', 'bad', 'sil', '[sil]', 'silence', 'sp', 'pau'}
 
 
-def process_file(job):
+def process_file(job, fricative_labels=None):
     wav, grid, group, out, resume = job
     rows, errors = [], []
     key = group + '__' + grid.stem
@@ -44,12 +47,16 @@ def process_file(job):
         targets = []
         for tier in range(1, call(tg, 'Get number of tiers') + 1):
             name = call(tg, 'Get tier name', tier)
-            if name.strip().lower() not in ('vowel', 'vowels') or not call(tg, 'Is interval tier', tier):
+            tier_name = name.strip().lower()
+            allowed_tiers = ('vowel', 'vowels') if fricative_labels is None else fricative_labels
+            if tier_name not in allowed_tiers or not call(tg, 'Is interval tier', tier):
                 continue
             intervals = []
             for j in range(1, call(tg, 'Get number of intervals', tier) + 1):
                 label = call(tg, 'Get label of interval', tier, j)
-                if label.strip().lower() not in EXCLUDED:
+                selected = (label.strip().lower() not in EXCLUDED if fricative_labels is None
+                            else label.strip() in fricative_labels[tier_name])
+                if selected:
                     start = call(tg, 'Get start time of interval', tier, j)
                     end = call(tg, 'Get end time of interval', tier, j)
                     if end <= start:
@@ -73,10 +80,15 @@ def process_file(job):
         elif resume and legacy_frame_path.exists():
             frames = pd.read_csv(legacy_frame_path)
         else:
-            frames = registry.run(['spectral_moments'], wav, 1,
-                                  int(info.frames / info.samplerate * 1000))['spectral_moments']
+            datalen = int(info.frames / info.samplerate * 1000)
+            if fricative_labels is None:
+                frames = registry.run(['spectral_moments'], wav, 1, datalen)['spectral_moments']
+            else:
+                frames = get_spectral_moments(wav, datalen=datalen, window_ms=15)
             frames.insert(0, 't_ms', np.arange(len(frames)))
             frames.to_csv(frame_path, index=False)
+        if fricative_labels is not None:
+            sound = load_spectral_sound(wav)
         for tier, name, intervals in targets:
             try:
                 raw_path = out / 'praat_raw' / f'{key}_tier{tier}.txt'
@@ -94,7 +106,7 @@ def process_file(job):
                 reference = pd.read_csv(io.StringIO(raw), sep='\t').dropna(subset=['start'])
                 if len(reference) != len(intervals):
                     if resume:
-                        return process_file((wav, grid, group, out, False))
+                        return process_file((wav, grid, group, out, False), fricative_labels)
                     raise ValueError('Praat output interval count does not match TextGrid')
                 for (_, ref), (index, start, end, label) in zip(reference.iterrows(), intervals):
                     if not np.isclose(ref.start, start):
@@ -107,6 +119,10 @@ def process_file(job):
                                praat_intensity=ref.intensity)
                     for moment in MOMENTS:
                         row['praat_' + moment] = pd.to_numeric(ref[moment], errors='coerce')
+                    if fricative_labels is not None:
+                        measured = get_interval_spectral_moments(sound, start, end)
+                        row.update((f'vspy_dicanio_{moment}', value)
+                                   for moment, value in zip(MOMENTS, measured))
                     for scope, lo, hi in [('full', start, end),
                                            ('middle80', start + .1 * duration, end - .1 * duration)]:
                         selected = frames.loc[(frames.t_ms >= lo * 1000) & (frames.t_ms < hi * 1000)]

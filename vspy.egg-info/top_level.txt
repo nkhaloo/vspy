@@ -1,4 +1,0 @@
-VoiceSauce
-docs
-test
-vspy
