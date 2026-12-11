@@ -28,7 +28,7 @@ MOMENTS = dict(cog='spectral_cog', sdev='spectral_sdev',
 EXCLUDED = {'', 'bad', 'sil', '[sil]', 'silence', 'sp', 'pau'}
 
 
-def process_file(job, fricative_labels=None):
+def process_file(job, fricative_labels=None, script=ROOT / 'spectral moments'):
     wav, grid, group, out, resume = job
     rows, errors = [], []
     key = group + '__' + grid.stem
@@ -99,14 +99,14 @@ def process_file(job, fricative_labels=None):
                         dest = Path(directory)
                         shutil.copyfile(wav, dest / 'audio.wav')
                         call(tg, 'Save as text file', str(dest / 'audio.TextGrid'))
-                        run_file(str(ROOT / 'spectral moments'), directory + '/',
+                        run_file(str(script), directory + '/',
                                  'vowel', 'log', tier, info.samplerate, 6, .015, 300)
                         raw = (dest / 'log.txt').read_text()
                     raw_path.write_text(raw)
                 reference = pd.read_csv(io.StringIO(raw), sep='\t').dropna(subset=['start'])
                 if len(reference) != len(intervals):
                     if resume:
-                        return process_file((wav, grid, group, out, False), fricative_labels)
+                        return process_file((wav, grid, group, out, False), fricative_labels, script)
                     raise ValueError('Praat output interval count does not match TextGrid')
                 for (_, ref), (index, start, end, label) in zip(reference.iterrows(), intervals):
                     if not np.isclose(ref.start, start):
@@ -124,6 +124,7 @@ def process_file(job, fricative_labels=None):
                         row.update((f'vspy_dicanio_{moment}', value)
                                    for moment, value in zip(MOMENTS, measured))
                     for scope, lo, hi in [('full', start, end),
+                                           ('middle_third', start + duration / 3, end - duration / 3),
                                            ('middle80', start + .1 * duration, end - .1 * duration)]:
                         selected = frames.loc[(frames.t_ms >= lo * 1000) & (frames.t_ms < hi * 1000)]
                         row[scope + '_frame_count'] = len(selected)

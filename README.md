@@ -149,40 +149,39 @@ df = vspy(
   measurement points move inward from interval boundaries.
 
 ## Evaluation
+### VoiceSauce comparison 
+We compared VSPY with VoiceSauce at 1 ms intervals on 90 excerpts from the
+[Buckeye Corpus of Conversational Speech](https://buckeyecorpus.osu.edu/, a well as a UCSD-internal database collected by Ben Lang (PhD, UCSD) that contains 10 Arabic recordings, extracted from Sarde After Dinner Podcast. The comparison covers **3,478,975
+aligned non-silence frames**, including 3,042,591 from Buckeye and 436,384
+from the Sarde corpus.
 
-### VoiceSauce comparison
+Giving Buckeye and Sarde equal weight, mean Pearson correlations ranged
+from 0.933 to 1.000 across 58 VoiceSauce measurements.
 
-We compared textgird-aligned non-silence frames from 90 excerpts drawn from a subset
-of the [Buckeye Corpus of Conversational Speech](https://buckeyecorpus.osu.edu/),
-10 recordings from a UC San Diego internal Arabic dataset (Lang), and 154
-recordings in the [restored VoiceSauce benchmark](test/straight_results/report.md).
-We extracted acoustic measurements at 1 ms hops and compared **3,548,273
-aligned frames**, representing **3,548,273 ms** of analyzed audio (about
-59 minutes). This includes 3,042,591 ms from Buckeye, 436,384 ms from SARDE,
-and 69,298 ms from the restored benchmark. Across these three datasets,
-Pearson's R ranged from 0.924 to 1.000 for the evaluated VoiceSauce measurements.
+ **Orange** bars show Styler’s nasality measures and **teal** bars
+show DiCanio’s full-interval spectral moments on the same datasets. 
 
-### Praat script comparisons
+![Pearson correlations for VoiceSauce, nasality, and spectral moments](evaluate/figures/pearson_r_original.png)
 
-The nasality and spectral-moment comparisons shown here used only annotated
-vowels. We selected 7,482 intervals from explicitly named `vowel` or `vowels`
-TextGrid tiers across 3,716 recordings, including the sanity-check recordings.
-We excluded blank labels, silence, and intervals marked bad.
+### VoiceSauce and vowel measurements on Garellek (2015)
 
-- **Nasality.** We compared five measurement points per vowel with Styler's
-  Praat script v5.9 (2017), for a total of 37,410 points. Across all Praat
-  rows, A1–P0 and A1–P1 each reached about 0.97 for both Pearson's R and Lin's
-  concordance correlation coefficient (CCC). P0 prominence had the lowest
-  agreement (R = 0.480, CCC = 0.451). The categorical P0 identifier matched
-  97.9% of paired values. [Styler's script](https://github.com/stylerw/styler_praat_scripts/blob/master/nasality_automeasure/README.md)
-- **Spectral moments.** In the vowel comparison against DiCanio's Praat
-  script v4.0 (2021), Pearson's R ranged from 0.801 to 0.899 for VSPY's
-  full-interval summaries and from 0.836 to 0.927 for its middle-80%
-  summaries. [DiCanio's script](https://www.acsu.buffalo.edu/~cdicanio/scripts.html)
+We compared the same 58 VoiceSauce measurements across **69,298 aligned
+frames** from 154 English word recordings [Garellek (2015)](https://doi.org/10.1121/1.4906155). Pearson’s R
+for these VoiceSauce measures ranged from 0.925 to 1.000. We also compared 14 numeric measures from Styler’s nasality script at five points
+per vowel, followed by four spectral moments from DiCanio’s script using
+full-vowel averages. 
 
-The CSV preserves dataset and subset results. The plot averages
-Pearson's R equally across the three VoiceSauce datasets and uses all Praat
-rows for nasality and full intervals for spectral moments.
+![Garellek correlations for VoiceSauce, vowel nasality, and vowel spectral moments](evaluate/figures/garellek_voicesauce_vowels.png)
 
 
-![Horizontal bars showing Pearson correlations for VoiceSauce, Styler, and DiCanio measurements](evaluate/figures/pearson_r.png)
+
+### Fricative spectral moments on Garellek (2015)
+
+The same recordings from Garelleck (2015) contain **52 annotated fricatives** (40 /s/ and 12 /f/). We used vspy to calculate spectral moments over the middle 80% of the fricative token, which we compared to Dicanio's script. 
+
+![Middle-third Pearson correlations for 52 Garellek fricatives](evaluate/figures/garellek_fricative_moments.png)
+
+
+
+ 
+
