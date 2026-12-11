@@ -150,7 +150,8 @@ def test_straight_drives_every_dependent_feature(monkeypatch, tmp_path):
 
     monkeypatch.setattr(api, 'compute_tilts', tilts)
     monkeypatch.setattr(api, 'get_soe', soe)
-    api.vspy(wav, features=['formants_praat'], output_file=tmp_path / 'out.csv')
+    api.vspy(wav, features=['formants_praat'], formant_source='praat',
+             output_file=tmp_path / 'out.csv')
     assert set(calls) == {'get_harmonics', 'get_formant_amplitudes', 'get_2k5k',
                           'get_cpp', 'get_energy', 'get_hnr', 'compute_tilts', 'get_soe'}
 

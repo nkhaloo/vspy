@@ -78,12 +78,15 @@ def _center_align(result, offset):
 
 
 def run(features, wavfile, frameshift_ms, datalen, straight_options=None,
-        spectral_wavfile=None, nasality_options=None, nasality_wavfile=None):
+        spectral_wavfile=None, nasality_options=None, nasality_wavfile=None,
+        spectral_options=None):
     results = {}
     for name in features:
         extractor = REGISTRY[name]
         if name == "f0_straight":
             options = straight_options or {}
+        elif name == "spectral_moments":
+            options = spectral_options or {}
         elif name == "nasality":
             options = nasality_options or {}
         else:

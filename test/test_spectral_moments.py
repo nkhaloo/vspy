@@ -1,10 +1,12 @@
 import tempfile
 import unittest
 from pathlib import Path
+import csv
 from unittest.mock import patch
 
 import numpy as np
 import soundfile as sf
+from parselmouth.praat import run_file
 
 from vspy import vspy
 from vspy.features.get_spectral_moments import get_spectral_moments
@@ -48,6 +50,63 @@ class SpectralMomentsTests(unittest.TestCase):
             self.assertAlmostEqual(result.spectral_sdev, 800, delta=5)
             self.assertAlmostEqual(result.spectral_skew, 1.5, delta=0.02)
             self.assertAlmostEqual(result.spectral_kurt, 0.25, delta=0.03)
+
+    def test_textgrid_uses_dicanio_interval_moments(self):
+        grid_text = """File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0
+xmax = 0.24
+tiers? <exists>
+size = 1
+item []:
+    item [1]:
+        class = "IntervalTier"
+        name = "phones"
+        xmin = 0
+        xmax = 0.24
+        intervals: size = 3
+        intervals [1]:
+            xmin = 0
+            xmax = 0.03
+            text = "[SIL]"
+        intervals [2]:
+            xmin = 0.03
+            xmax = 0.19
+            text = "s"
+        intervals [3]:
+            xmin = 0.19
+            xmax = 0.24
+            text = ""
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            audio = folder / "sample.wav"
+            fs = 44100
+            t = np.arange(round(fs * .24)) / fs
+            rng = np.random.default_rng(4)
+            signal = 0.15 * rng.normal(size=len(t)) + 0.2 * np.sin(2 * np.pi * 6000 * t)
+            sf.write(audio, signal, fs)
+            audio.with_suffix(".TextGrid").write_text(grid_text)
+
+            reference = Path(__file__).resolve().parents[1] / "spectral moments"
+            run_file(str(reference), directory + "/", "s", "reference", 1, fs, 6, .015, 300)
+            with (folder / "reference.txt").open() as stream:
+                row = next(csv.DictReader(stream, delimiter="\t"))
+            moments = ("cog", "sdev", "skew", "kurt")
+            expected = np.array([float(row[moment]) for moment in moments])
+            with patch("vspy.registry.REGISTRY", {
+                "spectral_moments": get_spectral_moments,
+                "f0_straight": lambda wavfile, **kw: np.zeros(kw["datalen"]),
+            }):
+                actual = vspy(audio, folder / "output.csv", features=["spectral_moments"],
+                              textgrid_dir=folder, tier="phones")
+            columns = [f"spectral_{moment}" for moment in moments]
+            values = actual.loc[actual.phones == "s", columns].to_numpy()
+            self.assertEqual(len(values), 160)
+            np.testing.assert_allclose(values, np.broadcast_to(expected, values.shape),
+                                       rtol=1e-10, atol=1e-10)
+            self.assertTrue(actual.loc[actual.phones == "[SIL]", columns].isna().all().all())
 
     def test_silence(self):
         with tempfile.TemporaryDirectory() as directory:
