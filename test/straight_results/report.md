@@ -91,7 +91,6 @@ The saved reference supplies comparisons for every implemented main-pipeline out
 - [Per-frame feature errors](per_frame_errors.csv)
 - [All-reference F0 precision by recording](straight_all_reference_precision.csv) and [all reference frame comparisons](straight_all_reference_frames.csv)
 - [Run manifest with audio, TextGrid and Python source hashes](run_metadata.json)
-- [Implementation details and source provenance](../../docs/straight_port.md)
 
 Runtime environment: Python 3.12.2, NumPy 1.26.4, SciPy 1.17.0. Full-pipeline wall time: 121.2 seconds.
 
