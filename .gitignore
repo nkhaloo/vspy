@@ -1,8 +1,7 @@
-# Test corpus -- ~1.7 GB of audio downloaded from the UCLA voice project.
-# Not tracked: it is reproducible byte-for-byte with
-#   python test/download_ucla_voice_data.py
-test/wav/
-test/textgrid/
+# Local build artifacts, documentation, and test materials.
+/build/
+/docs/
+/test/
 
 # Local benchmark inputs, including WAVs and VoiceSauce exports.
 evaluate/data/
