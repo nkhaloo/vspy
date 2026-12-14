@@ -160,7 +160,11 @@ from 0.933 to 1.000 across 58 VoiceSauce measurements.
  **Orange** bars show Styler’s nasality measures and **teal** bars
 show DiCanio’s full-interval spectral moments on the same datasets. 
 
-![Pearson correlations for VoiceSauce, nasality, and spectral moments](evaluate/figures/pearson_r_original.png)
+<p align="center">
+  <a href="evaluate/figures/pearson_r_original.png">
+    <img src="evaluate/figures/pearson_r_original.png" width="520" alt="Pearson correlations for VoiceSauce, nasality, and spectral moments">
+  </a>
+</p>
 
 ### VoiceSauce and vowel measurements on Garellek (2015)
 
@@ -170,7 +174,11 @@ for these VoiceSauce measures ranged from 0.925 to 1.000. We also compared 14 nu
 per vowel, followed by four spectral moments from DiCanio’s script using
 full-vowel averages. 
 
-![Garellek correlations for VoiceSauce, vowel nasality, and vowel spectral moments](evaluate/figures/garellek_voicesauce_vowels.png)
+<p align="center">
+  <a href="evaluate/figures/garellek_voicesauce_vowels.png">
+    <img src="evaluate/figures/garellek_voicesauce_vowels.png" width="520" alt="Garellek correlations for VoiceSauce, vowel nasality, and vowel spectral moments">
+  </a>
+</p>
 
 
 
