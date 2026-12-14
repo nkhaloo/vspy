@@ -151,8 +151,7 @@ df = vspy(
 ## Evaluation
 ### VoiceSauce comparison 
 We compared VSPY with VoiceSauce at 1 ms intervals on 90 excerpts from the
-[Buckeye Corpus of Conversational Speech](https://buckeyecorpus.osu.edu/, a well as a UCSD-internal database collected by Ben Lang (PhD, UCSD) that contains 10 Arabic recordings, extracted from Sarde After Dinner Podcast. The comparison covers **3,478,975
-aligned non-silence frames**, including 3,042,591 from Buckeye and 436,384
+[Buckeye Corpus of Conversational Speech](https://buckeyecorpus.osu.edu/, a well as a UCSD-internal database collected by Ben Lang (PhD, UCSD) that contains 10 Arabic recordings, extracted from Sarde After Dinner Podcast. The comparison covers **3,478,975 frames**, including 3,042,591 from Buckeye and 436,384
 from the Sarde corpus.
 
 Giving Buckeye and Sarde equal weight, mean Pearson correlations ranged
@@ -163,7 +162,7 @@ show DiCanio’s full-interval spectral moments on the same datasets.
 
 ![Pearson correlations for VoiceSauce, nasality, and spectral moments](evaluate/figures/pearson_r_original.png)
 
-### VoiceSauce and vowel measurements on Garellek (2015)
+### VoiceSauce and vowel measurements on Garelleck (2015)
 
 We compared the same 58 VoiceSauce measurements across **69,298 aligned
 frames** from 154 English word recordings [Garellek (2015)](https://doi.org/10.1121/1.4906155). Pearson’s R
@@ -174,12 +173,6 @@ full-vowel averages.
 ![Garellek correlations for VoiceSauce, vowel nasality, and vowel spectral moments](evaluate/figures/garellek_voicesauce_vowels.png)
 
 
-
-### Fricative spectral moments on Garellek (2015)
-
-The same recordings from Garelleck (2015) contain **52 annotated fricatives** (40 /s/ and 12 /f/). We used vspy to calculate spectral moments over the middle 80% of the fricative token, which we compared to Dicanio's script. 
-
-![Middle-third Pearson correlations for 52 Garellek fricatives](evaluate/figures/garellek_fricative_moments.png)
 
 
 
