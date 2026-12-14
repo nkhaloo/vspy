@@ -162,15 +162,15 @@ show DiCanio’s full-interval spectral moments on the same datasets.
 
 ![Pearson correlations for VoiceSauce, nasality, and spectral moments](evaluate/figures/pearson_r_original.png)
 
-### VoiceSauce and vowel measurements on Gareleck (2015)
+### VoiceSauce and vowel measurements on Garellek (2015)
 
 We compared the same 58 VoiceSauce measurements across **69,298 aligned
-frames** from 154 English word recordings [Gareleck (2015)](https://doi.org/10.1121/1.4906155). Pearson’s R
+frames** from 154 English word recordings [Garellek (2015)](https://doi.org/10.1121/1.4906155). Pearson’s R
 for these VoiceSauce measures ranged from 0.925 to 1.000. We also compared 14 numeric measures from Styler’s nasality script at five points
 per vowel, followed by four spectral moments from DiCanio’s script using
 full-vowel averages. 
 
-![Gareleck correlations for VoiceSauce, vowel nasality, and vowel spectral moments](evaluate/figures/gareleck_voicesauce_vowels.png)
+![Garellek correlations for VoiceSauce, vowel nasality, and vowel spectral moments](evaluate/figures/garellek_voicesauce_vowels.png)
 
 
 
