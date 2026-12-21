@@ -11,10 +11,6 @@ from vspy.features.get_pitch_straight import get_pitch_straight
 from vspy.features.get_shrp import get_shrp
 from vspy.features.get_spectral_moments import get_spectral_moments
 from vspy.features.get_nasality import get_nasality
-from vspy.features._ltas import gated_ltas
-from vspy.features.get_alpha_ratio import alpha_ratio_from_ltas
-from vspy.features.get_hammarberg_index import hammarberg_index_from_ltas
-from vspy.io import read_wav
 
 
 
@@ -53,12 +49,6 @@ OFFSET_FRAMES = {
 
 
 
-# Recording-level measurements are opt-in and broadcast over the frame grid.
-RECORDING_FEATURES = {
-    "hammarberg_index": hammarberg_index_from_ltas,
-    "alpha_ratio": alpha_ratio_from_ltas,
-}
-
 REGISTRY = {
     "f0_straight": get_pitch_straight,
     "f0_praat": get_pitch_praat,
@@ -91,16 +81,7 @@ def run(features, wavfile, frameshift_ms, datalen, straight_options=None,
         spectral_wavfile=None, nasality_options=None, nasality_wavfile=None,
         spectral_options=None):
     results = {}
-    ltas = None
     for name in features:
-        if name in RECORDING_FEATURES:
-            if ltas is None:
-                # Share the original recording's spectrum before PCM16 quantization.
-                source = spectral_wavfile if spectral_wavfile is not None else wavfile
-                y, fs = read_wav(source)
-                ltas = gated_ltas(y, fs)
-            results[name] = RECORDING_FEATURES[name](ltas)
-            continue
         extractor = REGISTRY[name]
         if name == "f0_straight":
             options = straight_options or {}
