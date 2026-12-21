@@ -184,7 +184,8 @@ def _tier_plan(requested, driving_f0, driving_formants):
     if not names or not all(isinstance(name, str) and name for name in names):
         raise ValueError("Each tier must request at least one measurement by name")
     columns_by_extractor = {
-        name: EXTRACTOR_COLUMNS.get(name, (name,)) for name in registry.REGISTRY
+        name: EXTRACTOR_COLUMNS.get(name, (name,))
+        for name in registry.REGISTRY | registry.RECORDING_FEATURES
     }
     extractors_by_column = {
         col: name for name, cols in columns_by_extractor.items() for col in cols
@@ -217,6 +218,9 @@ def vspy(source, output_file, features=None, frameshift_ms=1,
 
     tier_features maps tier names to extractor or output column names.
     Selected measurements are exported as <tier>__<column>.
+    Request "alpha_ratio" or "hammarberg_index" explicitly for recording-level
+    results in dB. Both use the same long-term average spectrum. Each value
+    repeats on all selected rows for that recording.
     """
     output_path = Path(output_file).expanduser()
     if output_path.is_dir():
@@ -249,8 +253,11 @@ def vspy(source, output_file, features=None, frameshift_ms=1,
         raise ValueError(f"Unknown formant source: {formant_source}")
     if tier_features is None:
         features = list(registry.REGISTRY if features is None else features)
-        # Preserve the driving tracks in the shared output.
-        if driving_f0 not in features:
+        # Recording-only requests do not need a driving pitch track.
+        recording_only = bool(features) and all(
+            name in registry.RECORDING_FEATURES for name in features
+        )
+        if not recording_only and driving_f0 not in features:
             features.append(driving_f0)
         if formant_extractors.intersection(features) and driving_formants not in features:
             features.append(driving_formants)
